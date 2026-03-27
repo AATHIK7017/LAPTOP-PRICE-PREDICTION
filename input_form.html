@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Price Prediction</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">💻</div>
+        <h1>Laptop Price Prediction</h1>
+        <p class="subtitle">Enter laptop specifications to predict the price</p>
+        
+        <form action="/predict" method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="company">Company *</label>
+                    <select id="company" name="company" required>
+                        <option value="">Select Company</option>
+                        {% for company in companies %}
+                        <option value="{{ company }}">{{ company }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="product">Product Name *</label>
+                    <input type="text" id="product" name="product" placeholder="e.g., MacBook Pro" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type_name">Type *</label>
+                    <select id="type_name" name="type_name" required>
+                        <option value="">Select Type</option>
+                        {% for type in types %}
+                        <option value="{{ type }}">{{ type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inches">Screen Size (inches) *</label>
+                    <input type="number" id="inches" name="inches" step="0.1" min="10" max="20" placeholder="e.g., 15.6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="screen_res">Screen Resolution *</label>
+                    <select id="screen_res" name="screen_res" required>
+                        <option value="">Select Resolution</option>
+                        {% for res in screen_res %}
+                        <option value="{{ res }}">{{ res }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cpu">CPU *</label>
+                    <select id="cpu" name="cpu" required>
+                        <option value="">Select CPU</option>
+                        {% for cpu in cpus %}
+                        <option value="{{ cpu }}">{{ cpu }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="ram">RAM (GB) *</label>
+                    <input type="number" id="ram" name="ram" min="2" max="64" placeholder="e.g., 8" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="memory">Storage (GB) *</label>
+                    <input type="number" id="memory" name="memory" min="128" max="2000" placeholder="e.g., 256" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gpu">GPU *</label>
+                    <select id="gpu" name="gpu" required>
+                        <option value="">Select GPU</option>
+                        {% for gpu in gpus %}
+                        <option value="{{ gpu }}">{{ gpu }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="opsys">Operating System *</label>
+                    <select id="opsys" name="opsys" required>
+                        <option value="">Select OS</option>
+                        {% for os in opsys %}
+                        <option value="{{ os }}">{{ os }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Weight (kg) *</label>
+                    <input type="number" id="weight" name="weight" step="0.01" min="0.5" max="5" placeholder="e.g., 1.5" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🔮 Predict Price</button>
+        </form>
+    </div>
+</body>
+</html>
